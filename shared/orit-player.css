@@ -1,0 +1,197 @@
+/* ============================================================
+   ORIT PRODUCTION — Shared YouTube Player styles
+   Theme via CSS variables. Each frontend can override:
+     --orit-player-accent
+     --orit-player-accent-hover
+     --orit-player-bg
+   Defaults match the dark + gold brand.
+   ============================================================ */
+.orit-player-frame {
+  --orit-player-accent: var(--site-accent, #C18D51);
+  --orit-player-accent-hover: var(--site-accent-soft, #d19d61);
+  --orit-player-accent-contrast: var(--site-accent-contrast, #0a0e1a);
+  --orit-player-bg: #000000;
+  --orit-player-surface: rgba(0, 0, 0, 0.85);
+  --orit-player-text: #ffffff;
+  --orit-player-muted: rgba(255, 255, 255, 0.6);
+  --orit-player-track: rgba(255, 255, 255, 0.2);
+  --orit-player-buffered: rgba(255, 255, 255, 0.35);
+
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--orit-player-bg);
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+.orit-player-host,
+.orit-player-host iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.orit-player-click-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  cursor: pointer;
+}
+
+.orit-player-center-btn {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: var(--orit-player-accent);
+  color: var(--orit-player-accent-contrast);
+  border: 0;
+  display: grid;
+  place-items: center;
+  font-size: 34px;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 5;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65);
+}
+.orit-player-center-btn:hover { transform: translate(-50%, -50%) scale(1.08); }
+.orit-player-center-btn i { display: none; }
+.orit-player-center-btn::before {
+  content: "";
+  width: 0;
+  height: 0;
+  margin-left: .2em;
+  border-top: .42em solid transparent;
+  border-bottom: .42em solid transparent;
+  border-left: .62em solid currentColor;
+}
+.orit-player-center-btn--hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.orit-player-controls {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 10px 14px 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(to top, var(--orit-player-surface), transparent 60%);
+  z-index: 6;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.orit-player-frame:hover .orit-player-controls,
+.orit-player-frame:fullscreen .orit-player-controls { opacity: 1; }
+
+.orit-player-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 0;
+  background: transparent;
+  color: var(--orit-player-text);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  font-size: 18px;
+  transition: background 0.15s ease;
+  flex: none;
+}
+.orit-player-btn:hover { background: rgba(255, 255, 255, 0.15); }
+
+.orit-player-time {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--orit-player-text);
+  font-variant-numeric: tabular-nums;
+  flex: none;
+  min-width: 84px;
+  text-align: center;
+}
+
+.orit-player-progress {
+  flex: 1;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--orit-player-track);
+  position: relative;
+  cursor: pointer;
+  overflow: hidden;
+}
+.orit-player-buffered,
+.orit-player-played {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  border-radius: 999px;
+  pointer-events: none;
+}
+.orit-player-buffered { background: var(--orit-player-buffered); width: 0; }
+.orit-player-played   { background: var(--orit-player-accent); width: 0; }
+
+.orit-player-volume {
+  width: 70px;
+  accent-color: var(--orit-player-accent);
+  cursor: pointer;
+  flex: none;
+}
+
+.orit-player-speed {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--orit-player-text);
+  border: 0;
+  border-radius: 8px;
+  padding: 5px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  outline: none;
+  flex: none;
+}
+.orit-player-speed option { background: #0a0e1a; }
+
+.orit-player-error {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.9);
+  color: var(--orit-player-text);
+  text-align: center;
+}
+.orit-player-error[hidden] { display: none; }
+.orit-player-error p { font-size: 14px; max-width: 420px; line-height: 1.5; }
+.orit-player-error a {
+  color: var(--orit-player-accent);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.orit-player-frame:fullscreen {
+  aspect-ratio: auto;
+  height: 100vh;
+  border-radius: 0;
+}
+
+@media (max-width: 640px) {
+  .orit-player-volume { display: none; }
+  .orit-player-center-btn { width: 64px; height: 64px; font-size: 26px; }
+  .orit-player-time { min-width: 70px; font-size: 10px; }
+}
