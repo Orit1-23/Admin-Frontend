@@ -20,7 +20,7 @@ export function announcementBodyField(id, label, value) {
   '</div>';
 }
 
-export const brandLogo = (lg) => '<span class="logo ' + (lg ? 'logo-lg' : '') + '"><span class="logo-script">Orit</span><span class="logo-word">PRODUCTION</span></span>';
+export const brandLogo = (lg) => '<img class="orit-brand-logo ' + (lg ? 'orit-brand-logo--large' : '') + '" src="./asetes/orit_production_transparent.svg" alt="ORIT Production">';
 
 export function card(title, body, actions = '', sub = '') {
     return '<section class="card"><header class="card-h"><div><h3>' + title + '</h3>' + (sub ? '<div class="sub">' + sub + '</div>' : '') + '</div><div class="card-actions">' + actions + '</div></header><div class="card-b">' + body + '</div></section>';

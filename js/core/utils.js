@@ -153,7 +153,7 @@ export function notify(type,msg){
 export function dl(name,content,type='text/plain'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click();}
 export function csv(rows){return rows.map(r=>r.map(c=>'"'+String(c??'').replace(/"/g,'""')+'"').join(',')).join('\n');}
 
-export const brandLogo=(lg)=>'<span class="logo '+(lg?'logo-lg':'')+'"><span class="logo-script">Orit</span><span class="logo-word">PRODUCTION</span></span>';
+export const brandLogo=(lg)=>'<img class="orit-brand-logo '+(lg?'orit-brand-logo--large':'')+'" src="./asetes/orit_production_transparent.svg" alt="ORIT Production">';
 export const PH_OPTS=[
 'ph-heart','ph-user-focus','ph-package','ph-confetti','ph-video-camera','ph-aperture',
 'ph-sparkle','ph-handshake','ph-camera','ph-film-strip','ph-monitor','ph-paint-brush',

@@ -30,6 +30,10 @@ select.inp option{background:#0A1220;color:#f8f9fa}
 .logo-lg{--gap:12px;--bar-h:1.5px;--bar-ext:12px}
 .logo-lg .logo-script{font-size:64px;transform:translateY(5px)}
 .logo-lg .logo-word{font-size:12px;letter-spacing:3.5px}
+.orit-brand-logo{display:block;width:190px;height:auto;object-fit:contain;filter:brightness(0) invert(1)}
+.orit-brand-logo--large{width:300px;max-width:100%}
+.side-brand .orit-brand-logo{width:180px}
+.login-card .orit-brand-logo--large{margin:0 auto 4px}
 .glass-panel{background:var(--glass);backdrop-filter:blur(20px) saturate(140%);-webkit-backdrop-filter:blur(20px) saturate(140%);border:1px solid var(--gbrd);box-shadow:var(--shadow)}
 .glass-card{background:rgba(255,255,255,.05);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.10);transition:all .4s cubic-bezier(.25,.8,.25,1)}
 .ios-blur{background:rgba(5,10,20,.72);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(255,255,255,.06)}
