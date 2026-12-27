@@ -13,7 +13,7 @@ const __rentalPendingCount = () => (state.shopOrders || []).filter(o =>
 
 export const NAV=[
 {id:'dashboard',label:'Dashboard',icon:'grid',roles:['super_admin','content_manager','booking_manager','academy_manager','viewer']},
-{id:'home',label:'Home Editor',icon:'home',roles:['super_admin','content_manager'],children:[{id:'hero',label:'Hero Section'},{id:'themes',label:'Site Themes'},{id:'curated',label:'Curated Work'},{id:'proof',label:'Social Proof'},{id:'about-snippet',label:'About Snippet'},{id:'navbar',label:'Navbar & Menu'}]},
+{id:'home',label:'Home Editor',icon:'home',roles:['super_admin','content_manager'],children:[{id:'hero',label:'Hero Section'},{id:'hero-slides',label:'Hero Slides'},{id:'themes',label:'Site Themes'},{id:'curated',label:'Curated Work'},{id:'proof',label:'Social Proof'},{id:'about-snippet',label:'About Snippet'},{id:'navbar',label:'Navbar & Menu'}]},
 {id:'about',label:'About Editor',icon:'book',roles:['super_admin','content_manager'],children:[{id:'story',label:'Our Story'},{id:'team',label:'Team & Photographers'},{id:'studio',label:'Studio & Gear'},{id:'faq',label:'FAQ Manager'}]},
 {id:'portfolio',label:'Portfolio',icon:'image',roles:['super_admin','content_manager'],children:[{id:'categories',label:'Categories'},{id:'projects',label:'Project Library'}]},
 {id:'services',label:'Services & Booking',icon:'briefcase',roles:['super_admin','booking_manager'],children:[{id:'page',label:'Page Settings'},{id:'events',label:'Event Types'},{id:'core',label:'Core Services'},{id:'ptypes',label:'Package Types'},{id:'packages',label:'Packages'},{id:'form',label:'Form Builder'},{id:'inbox',label:'Booking Inbox',pill:()=>state.bookings.filter(b=>b.status==='pending').length}]},

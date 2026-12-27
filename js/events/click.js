@@ -179,6 +179,10 @@ state.mediaTarget=null;state.mediaImagesOnly=false;closePicker();rerender();sync
 if(state.mediaTarget){
 const inp=document.getElementById(state.mediaTarget);
 if(inp){inp.value=url;const wrap=inp.closest('.media-input');const prev=wrap?wrap.querySelector('.media-prev'):null;if(prev){prev.src=url;prev.style.display='';}}
+ if(state.mediaTarget==='mi_image_url'){
+   const mediaId=document.getElementById('hero-slide-media-id');
+   if(mediaId) mediaId.value=a.dataset.mediaId||'';
+ }
 state.mediaTarget=null;state.mediaImagesOnly=false;closePicker();toast('Image inserted');
 }else if(state.galleryTarget){
  const targetPath=state.galleryTarget;getPath(state,targetPath).push(url);log('added media to gallery','media');

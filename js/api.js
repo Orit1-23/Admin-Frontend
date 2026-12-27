@@ -164,6 +164,13 @@ window.API = {
         remove: (id) => apiCall('/api/admin/portfolio/' + id, { method: 'DELETE' })
     },
 
+    heroSlides: {
+        list: () => apiCall('/api/admin/hero-slides'),
+        create: (d) => apiCall('/api/admin/hero-slides', { method: 'POST', body: JSON.stringify(d) }),
+        update: (id, d) => apiCall('/api/admin/hero-slides/' + id, { method: 'PATCH', body: JSON.stringify(d) }),
+        remove: (id) => apiCall('/api/admin/hero-slides/' + id, { method: 'DELETE' })
+    },
+
     // ---------- USERS ----------
         // ---------- USERS ----------
     users: {

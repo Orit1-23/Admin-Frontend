@@ -24,6 +24,7 @@ import './components/tables.js';
 // 4. Feature Imports (Page logic)
 import './features/dashboard.js';
 import './features/home-editor.js';
+import './features/hero-slides.js';
 import './features/about-editor.js';
 import './features/portfolio.js';
 import './features/services.js';
