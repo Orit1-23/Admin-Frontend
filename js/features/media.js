@@ -41,7 +41,11 @@ return '<div class="toolbar"><div class="tabs" style="margin:0"><a href="#" clas
 (st.view==='library'?'<div class="media-grid">'+(list.map(m=>{
   const folderLabel = folderLabelFromKey(m.key);
   const folderChip = (folderLabel && folderLabel !== 'General') ? '<span class="folder-chip">'+esc(folderLabel)+'</span>' : '';
-    return '<div class="media-card" data-action="media-detail" data-id="'+m.id+'"><div class="im" style="background-image:url('+esc(getOptimizedImageUrl(m.url,200))+')"></div>'+folderChip+'<div class="mc-b"><b>'+esc(m.name)+'</b><span>'+esc(m.size)+' · '+esc(m.tags||'')+'</span></div></div>';
+    const uploadProgress = Math.max(0, Math.min(100, Number(m.uploadProgress) || 0));
+    const uploadOverlay = m.uploading
+      ? '<div class="media-upload-overlay"><div class="media-upload-progress-head"><span>'+esc(m.uploadStatus || 'Preparing...')+'</span><b>'+uploadProgress+'%</b></div><div class="media-upload-track" role="progressbar" aria-label="Upload progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+uploadProgress+'"><span style="width:'+uploadProgress+'%"></span></div></div>'
+      : '';
+    return '<div class="media-card'+(m.uploading?' is-uploading':'')+'" data-action="media-detail" data-id="'+m.id+'"><div class="im" style="background-image:url('+esc(getOptimizedImageUrl(m.url,200))+')">'+uploadOverlay+'</div>'+folderChip+'<div class="mc-b"><b>'+esc(m.name)+'</b><span>'+esc(m.size)+' · '+esc(m.tags||'')+'</span></div></div>';
 }).join('')||'<div class="empty" style="grid-column:1/-1"><div class="big">Library is empty</div>Upload images, video or files. Every module pulls from here.</div>')+'</div>':
 '<div class="card"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>File</th><th>Deleted</th><th></th></tr></thead><tbody>'+(list.map(m=>'<tr><td>'+esc(m.name)+'</td><td class="t" style="color:var(--mut2)">'+ago(m._trashedAt||m.at)+'</td><td><div class="row-actions"><button class="btn sm" data-action="trash-restore" data-id="'+m.id+'">'+ic('up')+'Restore</button><button class="btn sm danger" data-action="trash-delete" data-id="'+m.id+'">'+ic('trash')+'Delete Forever</button></div></td></tr>').join('')||'<tr><td colspan="3"><div class="empty">Trash is empty.</div></td></tr>')+'</tbody></table></div></div>')+
 '<div class="note" style="margin-top:16px">Supported: JPG · PNG · WEBP · SVG · MP4 · PDF. Every module picks media from this library.</div>';

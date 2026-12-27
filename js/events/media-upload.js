@@ -83,6 +83,8 @@ $('#mediaUpload').addEventListener('change', async e => {
             alt: altText,
             tags: 'new',
             uploading: true,
+            uploadProgress: 0,
+            uploadStatus: 'Preparing...',
             at: new Date().toISOString()
         };
         state.media.unshift(placeholder);
@@ -93,15 +95,30 @@ $('#mediaUpload').addEventListener('change', async e => {
                 const r = new FileReader();
                 r.onload = ev => resolve(ev.target.result);
                 r.onerror = reject;
+                r.onprogress = ev => {
+                    if (!ev.lengthComputable) return;
+                    const progress = Math.max(1, Math.min(9, Math.round((ev.loaded / ev.total) * 9)));
+                    placeholder.uploadProgress = progress;
+                    placeholder.uploadStatus = 'Reading file...';
+                    updateUploadCard(placeholder);
+                };
                 r.readAsDataURL(file);
             });
 
+            placeholder.uploadProgress = 10;
+            placeholder.uploadStatus = 'Uploading...';
+            updateUploadCard(placeholder);
             const res = await window.API.media.upload(
                 dataUrl,
                 file.name,
                 file.type || 'application/octet-stream',
                 pickedFolder,
-                altText || undefined
+                altText || undefined,
+                (progress, status) => {
+                    placeholder.uploadProgress = progress;
+                    placeholder.uploadStatus = status;
+                    updateUploadCard(placeholder);
+                }
             );
             const uploaded = res?.data || {};
             const m = uploaded.media || {};
@@ -189,3 +206,17 @@ $('#mediaUpload').addEventListener('change', async e => {
     }
     e.target.value = '';
 });
+
+function updateUploadCard(item) {
+    const card = [...document.querySelectorAll('.media-card')].find(el => el.dataset.id === item.id);
+    if (!card) return;
+    const progress = Math.max(0, Math.min(100, Number(item.uploadProgress) || 0));
+    const status = card.querySelector('.media-upload-progress-head span');
+    const percent = card.querySelector('.media-upload-progress-head b');
+    const fill = card.querySelector('.media-upload-track span');
+    const track = card.querySelector('.media-upload-track');
+    if (status) status.textContent = item.uploadStatus || 'Uploading...';
+    if (percent) percent.textContent = progress + '%';
+    if (fill) fill.style.width = progress + '%';
+    if (track) track.setAttribute('aria-valuenow', String(progress));
+}

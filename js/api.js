@@ -337,10 +337,37 @@ updateFooter: (d) => apiCall('/api/site-settings/footer', { method: 'PATCH', bod
         // ---------- MEDIA ----------
     media: {
         list: () => apiCall('/api/admin/media'),
-        upload: (fileData, fileName, fileType, folder, alt_text) =>
-            apiCall('/api/admin/media/upload', {
-                method: 'POST',
-                body: JSON.stringify({ fileData, fileName, fileType, folder, alt_text })
+        upload: (fileData, fileName, fileType, folder, alt_text, onProgress) =>
+            new Promise((resolve, reject) => {
+                const xhr = new XMLHttpRequest();
+                const token = getToken();
+                const payload = JSON.stringify({ fileData, fileName, fileType, folder, alt_text });
+
+                xhr.open('POST', API_BASE_URL + '/api/admin/media/upload');
+                xhr.setRequestHeader('Content-Type', 'application/json');
+                if (token) xhr.setRequestHeader('Authorization', 'Bearer ' + token);
+
+                xhr.upload.addEventListener('progress', event => {
+                    if (!event.lengthComputable) return;
+                    const uploadProgress = event.total ? Math.round((event.loaded / event.total) * 85) : 0;
+                    onProgress?.(10 + uploadProgress, event.loaded >= event.total ? 'Processing...' : 'Uploading...');
+                });
+
+                xhr.addEventListener('load', () => {
+                    let data = {};
+                    try { data = JSON.parse(xhr.responseText || '{}'); } catch (_) {}
+                    if (xhr.status >= 200 && xhr.status < 300) {
+                        onProgress?.(100, 'Complete');
+                        resolve(data);
+                        return;
+                    }
+                    reject(new Error(data?.error?.message || data?.message || 'API request failed'));
+                });
+                xhr.addEventListener('error', () => reject(new Error('Network error while uploading')));
+                xhr.addEventListener('abort', () => reject(new Error('Upload cancelled')));
+
+                onProgress?.(10, 'Uploading...');
+                xhr.send(payload);
             }),
         update: (id, d) => apiCall('/api/admin/media/' + id, { method: 'PATCH', body: JSON.stringify(d) }),
         remove: (id) => apiCall('/api/admin/media/' + id, { method: 'DELETE' })

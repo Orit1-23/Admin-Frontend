@@ -232,6 +232,16 @@ table.tbl{width:100%;border-collapse:collapse;font-size:13px;min-width:640px}
 .media-card .mc-b{padding:10px 12px;font-size:12px}
 .media-card .mc-b b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .media-card .mc-b span{color:var(--mut2);font-size:10.5px}
+.media-card.is-uploading{cursor:default}
+.media-card.is-uploading:hover{transform:none}
+.media-card .im{position:relative;overflow:hidden}
+.media-card .im::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,10,20,.05),rgba(5,10,20,.72));pointer-events:none}
+.media-upload-overlay{position:absolute;left:10px;right:10px;bottom:9px;z-index:3;padding:8px 9px 7px;border:1px solid rgba(255,255,255,.16);border-radius:11px;background:rgba(5,10,20,.78);backdrop-filter:blur(12px);box-shadow:0 8px 24px rgba(0,0,0,.28)}
+.media-upload-progress-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px;font-size:9.5px;color:rgba(255,255,255,.78)}
+.media-upload-progress-head span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.media-upload-progress-head b{color:#fff;font-size:10px;font-variant-numeric:tabular-nums}
+.media-upload-track{height:4px;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.14)}
+.media-upload-track span{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--gold),#e2b879);box-shadow:0 0 10px rgba(193,141,81,.55);transition:width .18s ease}
 .empty{padding:46px 20px;text-align:center;color:var(--mut2)}
 .empty .big{font:800 20px var(--fd);color:#fff;margin-bottom:6px;letter-spacing:-.01em}
 .modal-back{position:fixed;inset:0;background:rgba(0,0,0,.5);backdrop-filter:blur(10px);z-index:90;display:flex;align-items:flex-start;justify-content:center;padding:5vh 16px;overflow-y:auto}
