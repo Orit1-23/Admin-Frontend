@@ -14,10 +14,10 @@ $('#mediaUpload').addEventListener('change', async e => {
         e.target.value = '';
         return;
     }
-    const maxUploadSize = 15 * 1024 * 1024;
+    const maxUploadSize = 30 * 1024 * 1024;
     const oversizedFiles = files.filter(file => file.size > maxUploadSize);
     if (oversizedFiles.length) {
-        toast('Each file must be 15 MB or smaller: ' + oversizedFiles.map(f => f.name).join(', '), 'err');
+        toast('Each file must be 30 MB or smaller: ' + oversizedFiles.map(f => f.name).join(', '), 'err');
         e.target.value = '';
         return;
     }
