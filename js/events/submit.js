@@ -764,8 +764,17 @@ if(kind==='entity'){
             .catch(e => console.warn('[eventTypes] sync failed:', e.message));
         save();toast('Saved');closeModal();render();
     } else if (key === 'faqs' && window.API?.siteSettings?.updateFaqs) {
-    window.API.siteSettings.updateFaqs(arr)
-        .catch(e => console.warn('[faqs] save sync failed:', e.message));
+        save();
+        window.API.siteSettings.updateFaqs(arr)
+            .then(() => {
+                toast('FAQ saved to client');
+                closeModal();
+                render();
+            })
+            .catch(e => {
+                console.warn('[faqs] save sync failed:', e.message);
+                toast('FAQ save failed: ' + e.message, 'err');
+            });
 } else if (key === 'adminUsers' && window.API && window.API.users) {
         const uid = f.dataset.id;
         const isNewAdmin = !uid;
