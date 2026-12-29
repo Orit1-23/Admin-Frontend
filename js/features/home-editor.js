@@ -66,7 +66,7 @@ const custom=c.customWorks.map(w=>'<div class="cp '+(w.id===c.featuredWorkId?'fe
 const cards=sel.map((p,i)=>{const img=c.overrides[p.id]||p.cover;const featured=String(p.id)===String(c.featuredWorkId)||(!c.featuredWorkId&&i===0);return '<div class="cp '+(featured?'featured':'')+'"><img src="'+esc(img)+'" alt="" style="object-fit:'+(c.fit||'cover')+'">'+(c.showCaptions?'<div class="cap"><b>'+esc(p.title)+'</b>'+(c.showCats?'<span>'+esc((state.portfolio.categories.find(x=>x.id===p.cat)||{}).name||'')+' · '+esc(p.year||'')+'</span>':'')+'</div>':'')+'</div>';}).join('')+custom;
 return '<div class="curated-prev '+cls+'">'+(cards||'<div class="empty" style="grid-column:1/-1">No highlights selected.</div>')+'</div>';
 }
-function openCuratedWorkForm(work){
+export function openCuratedWorkForm(work){
 const categories=state.portfolio.categories||[];
 const categoryOptions=categories.map(cat=>'<option value="'+esc(cat.id)+'" '+(String(cat.id)===String(work?.category||'')?'selected':'')+'>'+esc(cat.name)+'</option>').join('');
 const images=Array.isArray(work?.images)?work.images:[];

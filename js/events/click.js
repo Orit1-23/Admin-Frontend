@@ -30,7 +30,7 @@ import { productFormHtml, renderShopOrdersTable } from '../features/shop.js';
 import { rentalItemFormHtml } from '../features/rental.js';
 import { folderLabelFromKey } from '../features/media.js';
 import { openChangePass, resetPassModal } from '../features/users.js';
-import { SITE_THEMES } from '../features/home-editor.js';
+import { SITE_THEMES, openCuratedWorkForm } from '../features/home-editor.js';
 /* =============== EVENTS =============== */
 document.addEventListener('click',async e=>{
 if(e.target.classList&&e.target.classList.contains('picker-back')){closePicker();return;}
