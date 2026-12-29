@@ -25,10 +25,15 @@ const BACKEND_RES = {
 export function toBackendPayload(key, item) {
         if (key === 'coreServices') return {
         name: item.name,
+            name_am: item.nameAm || null,
         description: item.short,
+            description_am: item.shortAm || null,
         icon: item.icon,
         base_price: item.price ? Number(String(item.price).replace(/[^0-9.]/g,'')) || 0 : 0,
+            price_am: item.priceAm || null,
         estimated_duration: item.estimatedDuration || null,
+            features: item.features || null,
+            features_am: item.featuresAm || null,
         is_active: true
     };
     if (key === 'courses') return {
@@ -669,14 +674,14 @@ if(direct?.data?.direct||studio?.data?.studio){
                 name: s.name || '',
                 nameAm: s.name_am || '', 
                 short: s.description || '', 
-                shortAm: '',
+                shortAm: s.description_am || '',
                 price: s.base_price ? String(s.base_price) : '', 
-                priceAm: '',
+                priceAm: s.price_am || '',
                 estimatedDuration: s.estimated_duration || '',
                 created_at: s.created_at || null,
                 updated_at: s.updated_at || null,
-                features: '', 
-                featuresAm: '',
+                features: s.features || '',
+                featuresAm: s.features_am || '',
             }));
         }
 
