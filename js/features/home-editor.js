@@ -88,14 +88,21 @@ const selEntries=c.projectIds.map((id,origIdx)=>({
 }));
 const orphans=selEntries.filter(e=>!e.project);
 const rest=state.portfolio.projects.filter(p=>!c.projectIds.includes(p.id));
+const _preferredFeaturedId=String(c.featuredWorkId||'');
+const _allWorkIds=[
+    ...selEntries.filter(e=>e.project).map(e=>String(e.project.id)),
+    ...c.customWorks.map(w=>String(w.id))
+];
+const _derivedFeaturedId=_allWorkIds.includes(_preferredFeaturedId)?_preferredFeaturedId:(_allWorkIds[0]||'');
 const customWorks=c.customWorks.map((w,i)=>{
 const images=Array.isArray(w.images)?w.images:[];
 const imageIndex=images.length?((Number(w.previewIndex)||0)%images.length):0;
 const image=images[imageIndex]||'';
+const replaceButton=image?'<button class="mini" title="Replace current preview image" aria-label="Replace current preview image" data-action="curated-work-img" data-work="'+i+'" data-image="'+imageIndex+'">'+ic('image')+'</button>':'';
 return '<div class="fi additional-work-row"><div class="additional-work-preview">'+
 (image?'<img class="additional-work-image" src="'+esc(image)+'" alt="">':'<span class="additional-work-image additional-work-image-empty">'+ic('image')+'</span>')+
 (images.length>1?'<button class="additional-work-nav prev" title="Previous image" aria-label="Previous image" data-action="curated-work-image" data-idx="'+i+'" data-direction="-1">'+ic('chev')+'</button><span class="additional-work-count">'+(imageIndex+1)+' / '+images.length+'</span><button class="additional-work-nav next" title="Next image" aria-label="Next image" data-action="curated-work-image" data-idx="'+i+'" data-direction="1">'+ic('chev')+'</button>':'')+
-' </div><div class="additional-work-details"><div class="additional-work-heading"><b>'+(w.clientName?esc(w.clientName):'<span class="t">Client name not set</span>')+'</b><div class="row-actions additional-work-primary-actions"><button class="mini" title="Edit work" aria-label="Edit work" data-action="curated-work-edit" data-idx="'+i+'">'+ic('edit')+'</button><button class="mini danger" title="Delete work" aria-label="Delete work" data-action="curated-work-del" data-idx="'+i+'">'+ic('trash')+'</button></div></div>'+(w.clientNameAm?'<div class="t">'+esc(w.clientNameAm)+'</div>':'')+'<div class="t">'+esc((state.portfolio.categories.find(x=>String(x.id)===String(w.category))||{}).name||w.category||'')+' · '+images.length+' image(s)</div>'+(w.id===c.featuredWorkId?'<span class="badge gold">Large feature</span>':'')+'<div class="row-actions additional-work-order"><button class="mini" title="Move to top (large feature)" data-action="curated-feature" data-idx="'+i+'">'+ic('star')+'</button><button class="mini" title="Move up" data-action="curated-work-up" data-idx="'+i+'">'+ic('up')+'</button><button class="mini" title="Move down" data-action="curated-work-down" data-idx="'+i+'">'+ic('down')+'</button></div></div></div>';
+' </div><div class="additional-work-details"><div class="additional-work-heading"><b>'+(w.clientName?esc(w.clientName):'<span class="t">Client name not set</span>')+'</b><div class="row-actions additional-work-primary-actions">'+replaceButton+'<button class="mini" title="Edit work" aria-label="Edit work" data-action="curated-work-edit" data-idx="'+i+'">'+ic('edit')+'</button><button class="mini danger" title="Delete work" aria-label="Delete work" data-action="curated-work-del" data-idx="'+i+'">'+ic('trash')+'</button></div></div>'+(w.clientNameAm?'<div class="t">'+esc(w.clientNameAm)+'</div>':'')+'<div class="t">'+esc((state.portfolio.categories.find(x=>String(x.id)===String(w.category))||{}).name||w.category||'')+' · '+images.length+' image(s)</div>'+(String(w.id)===_derivedFeaturedId?'<span class="badge gold">Large feature</span>':'')+'<div class="row-actions additional-work-order"><button class="mini" title="Move to top (large feature)" data-action="curated-feature" data-idx="'+i+'">'+ic('star')+'</button><button class="mini" title="Move up" data-action="curated-work-up" data-idx="'+i+'">'+ic('up')+'</button><button class="mini" title="Move down" data-action="curated-work-down" data-idx="'+i+'">'+ic('down')+'</button></div></div></div>';
 }).join('')||'<div class="empty">No custom works added yet.</div>';
 const cur=c;
 const hf=(f,v)=>'<div class="field"><label>'+f.l+'</label>'+fieldInput(f,v)+'</div>';
@@ -116,14 +123,8 @@ ha('"View All" CTA Button',[
     {k:'ctaLabelAm',l:'Label (Amharic / አማርኛ)'},
     {k:'ctaTarget',l:'Target (page to open)',t:'select',o:ROUTE_OPTIONS}
 ])+
-'<input type="hidden" name="ctaTargetAm" value="">'+
 '<button class="btn primary" type="submit">'+ic('check')+'Save Changes</button></form>';
-const _firstWorkId = (()=>{
-    const firstProject = selEntries.find(e=>e.project);
-    if(firstProject) return String(firstProject.project.id);
-    const firstCustom = state.home.curated.customWorks[0];
-    return firstCustom ? String(firstCustom.id) : '';
-})();
+const _firstWorkId = _derivedFeaturedId;
 const _lastIdx = selEntries.length - 1;
 const highlightRows = selEntries.map(entry=>{
     const idx = entry.origIdx;

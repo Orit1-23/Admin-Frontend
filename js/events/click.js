@@ -1142,9 +1142,9 @@ case 'curated-del':state.home.curated.projectIds.splice(+a.dataset.idx,1);rerend
 case 'curated-add':{const v=$('#curatedAdd').value;if(v&&!state.home.curated.projectIds.includes(v)){state.home.curated.projectIds.push(v);log('added curated highlight','home');rerender();syncProofSettings('Curated work saved to client');}break;}
 case 'curated-work-add':openCuratedWorkForm(null);break;
 case 'curated-work-edit':{const work=state.home.curated.customWorks[+a.dataset.idx];if(work)openCuratedWorkForm(work);break;}
-case 'curated-work-image':{const work=state.home.curated.customWorks[+a.dataset.idx];if(work&&work.images?.length>1){const count=work.images.length;work.previewIndex=(Number(work.previewIndex||0)+Number(a.dataset.direction)+count)%count;rerender();}break;}
+case 'curated-work-image':{const work=state.home.curated.customWorks[+a.dataset.idx];if(work&&work.images?.length>1){const count=work.images.length;work.previewIndex=(Number(work.previewIndex||0)+Number(a.dataset.direction)+count)%count;save();rerender();syncProofSettings('Curated work preview saved to client');}break;}
 case 'curated-work-up':case 'curated-work-down':{const arr=state.home.curated.customWorks;const i=+a.dataset.idx;const j=act==='curated-work-up'?i-1:i+1;if(j<0||j>=arr.length)break;[arr[i],arr[j]]=[arr[j],arr[i]];rerender();syncProofSettings('Curated work saved to client');break;}
-case 'curated-work-del':{const removed=state.home.curated.customWorks.splice(+a.dataset.idx,1)[0];if(removed?.id===state.home.curated.featuredWorkId)state.home.curated.featuredWorkId=state.home.curated.customWorks[0]?.id||'';rerender();syncProofSettings('Curated work saved to client');break;}
+case 'curated-work-del':{const removed=state.home.curated.customWorks.splice(+a.dataset.idx,1)[0];if(removed?.id===state.home.curated.featuredWorkId)state.home.curated.featuredWorkId='';rerender();syncProofSettings('Curated work saved to client');break;}
 case 'curated-feature':{const arr=state.home.curated.customWorks;const i=+a.dataset.idx;if(i>=0&&i<arr.length){const work=arr.splice(i,1)[0];arr.unshift(work);state.home.curated.featuredWorkId=String(work.id);log('selected curated work as large feature','home');toast('Selected as the large feature');}rerender();syncProofSettings('Curated layout saved to client');break;}
 case 'logo-add':{
 const categories=state.portfolio.categories||[];
