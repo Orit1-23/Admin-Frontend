@@ -205,7 +205,7 @@ case 'gallery-up':case 'gallery-down':{
     rerender();
     break;
 }
-case 'gallery-del':{const arr=getPath(state,a.dataset.path);if(arr){arr.splice(+a.dataset.idx,1);if(a.dataset.path==='about.studio.photos'){ writeAboutStudio(); }rerender();}break;}
+case 'gallery-del':{const arr=getPath(state,a.dataset.path);if(arr){arr.splice(+a.dataset.idx,1);if(a.dataset.path==='about.studio.photos'){ writeAboutStudio(); }if(a.dataset.path==='contact.studio.photos')syncStudioSettings();rerender();}break;}
 case 'curated-img':state.mediaTarget='curated:'+(+a.dataset.idx);state.galleryTarget=null;openPicker();break;
 case 'curated-work-img':state.mediaTarget='curated-work:'+a.dataset.work+':'+a.dataset.image;state.galleryTarget=null;openPicker();break;
 case 'curated-img-reset':{const pid=state.home.curated.projectIds[+a.dataset.idx];if(pid){delete state.home.curated.overrides[pid];log('reset curated highlight image to project cover','home');toast('Image reset to project cover');rerender();syncProofSettings('Curated work saved to client');}break;}

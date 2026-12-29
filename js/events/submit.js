@@ -368,7 +368,7 @@ render();return;
 if(path==='contact.studio'&&window.API&&window.API.siteSettings){
 window.API.siteSettings.updateStudio(target)
     .then(r=>{if(r?.data?.studio)Object.assign(target,r.data.studio);save();toast('Saved');})
-    .catch(()=>toast('Saved locally; server sync failed','warn'));
+    .catch(e=>toast('Studio save failed: '+e.message,'err'));
 }
 else if(path==='settings.social'&&window.API&&window.API.siteSettings){
     window.API.siteSettings.updateSocial({

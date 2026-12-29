@@ -160,7 +160,7 @@ async function backendStatusChange(kind, adminId, newStatus) {
     } catch (e) { console.warn('[backendStatus]', kind, e.message); }
 }
 let __contactStudioWriteQueue = Promise.resolve();
-export function syncStudioSettings(){
+export function syncStudioSettings(options = {}){
     if(!window.API?.siteSettings?.updateStudio) return;
     __contactStudioWriteQueue = __contactStudioWriteQueue.then(async ()=>{
         try{
@@ -178,6 +178,7 @@ export function syncStudioSettings(){
             }
         }catch(e){
             console.warn('[studio] sync failed:', e.message);
+            if(options.errorMessage) toast(options.errorMessage + ' ' + e.message,'err');
         }
     }).catch(()=>{});
     return __contactStudioWriteQueue;

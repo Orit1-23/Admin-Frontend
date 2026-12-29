@@ -4,7 +4,7 @@ import { $, $$, esc, debounce, toast, getPath, setPath, meterUpdate, debouncedFi
 import { state, save } from '../core/state.js';
 import { render } from '../core/router.js'; // if render is exported from router.js
 import { refreshAnnouncementStatus, vfDetectUpdate, setDocFileData } from '../features/academy.js';
-import { syncAcademyForm } from '../core/sync.js';
+import { syncAcademyForm, syncStudioSettings } from '../core/sync.js';
 import { renderShopOrdersTable } from '../features/shop.js';
 
 document.addEventListener('change',e=>{
@@ -89,6 +89,9 @@ if(t.matches('[data-bind]')){
     if(/^academy\.regForm\.fields\.\d+\.(enabled|required)$/.test(p)){
     syncAcademyForm(true);
 }
+    if(/^contact\.studio\.hours\.\d+\./.test(p)){
+        syncStudioSettings({ errorMessage: 'Studio hours save failed:' });
+    }
 // Payment account edits are only pushed to the backend when
 // the admin clicks the "Save Payment Accounts" button.
 /* ---- Footer inline editors ---- */
